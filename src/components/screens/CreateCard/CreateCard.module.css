@@ -1,0 +1,112 @@
+.page {
+	max-width: 680px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-5);
+}
+
+.head {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.title {
+	font-size: var(--fs-2xl);
+	font-weight: 700;
+	margin: 0;
+	letter-spacing: -0.02em;
+}
+
+.sub {
+	margin: 0;
+	color: var(--text-dim);
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-5);
+	position: relative;
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-2);
+}
+
+.label {
+	font-size: var(--fs-sm);
+	font-weight: 600;
+	color: var(--text-dim);
+}
+
+.input,
+.select,
+.textarea {
+	width: 100%;
+	padding: 11px 14px;
+	border-radius: var(--r-md);
+	border: 1px solid var(--border);
+	background: var(--bg-input);
+	color: var(--text);
+	font-size: var(--fs-md);
+	font-family: inherit;
+	outline: none;
+	resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+	border-color: var(--accent);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+	color: var(--text-muted);
+}
+
+.select {
+	cursor: pointer;
+	appearance: none;
+}
+
+.tagInputRow {
+	display: flex;
+	gap: var(--sp-2);
+}
+
+.tagInputRow .input {
+	flex: 1;
+}
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2);
+	margin-top: var(--sp-1);
+}
+
+.actions {
+	display: flex;
+	gap: var(--sp-3);
+	justify-content: flex-end;
+	flex-wrap: wrap;
+}
+
+.toast {
+	position: absolute;
+	bottom: calc(-1 * var(--sp-10));
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--good-soft);
+	color: var(--good);
+	font-size: var(--fs-sm);
+	font-weight: 600;
+	padding: 8px 16px;
+	border-radius: var(--r-full);
+	white-space: nowrap;
+}

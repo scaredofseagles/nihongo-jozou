@@ -1,0 +1,39 @@
+.shell {
+	display: flex;
+	height: 100vh;
+	overflow: hidden;
+	background: var(--bg-app);
+}
+
+/* Sidebar hidden on mobile, shown on desktop */
+.aside {
+	display: none;
+	flex-shrink: 0;
+}
+
+.body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.main {
+	flex: 1;
+	overflow-y: auto;
+	padding: var(--sp-5) var(--sp-4);
+	/* leave room for the fixed bottom nav on mobile */
+	padding-bottom: calc(var(--bottomnav-h) + var(--sp-6));
+}
+
+@media (min-width: 900px) {
+	.aside {
+		display: block;
+	}
+
+	.main {
+		padding: var(--sp-6) var(--sp-8);
+		padding-bottom: var(--sp-8);
+	}
+}

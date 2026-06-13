@@ -1,0 +1,161 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-4);
+	max-width: 640px;
+	margin: 0 auto;
+	height: 100%;
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+}
+
+.close {
+	display: inline-flex;
+	border: none;
+	background: var(--bg-surface-2);
+	color: var(--text-dim);
+	border-radius: var(--r-md);
+	padding: 8px;
+	cursor: pointer;
+}
+
+.close:hover {
+	color: var(--text);
+}
+
+.progress {
+	flex: 1;
+}
+
+.counter {
+	font-size: var(--fs-sm);
+	font-weight: 600;
+	color: var(--text-dim);
+	flex-shrink: 0;
+}
+
+.deckTag {
+	align-self: center;
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	color: var(--accent-text);
+	background: var(--accent-soft);
+	padding: 4px 12px;
+	border-radius: var(--r-full);
+}
+
+.card {
+	flex: 1;
+	min-height: 280px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--sp-4);
+	text-align: center;
+	padding: var(--sp-8) var(--sp-5);
+	border-radius: var(--r-xl);
+	border: 1px solid var(--border);
+	background: var(--bg-surface);
+	cursor: pointer;
+	box-shadow: var(--shadow-md);
+	transition: border-color 150ms ease;
+}
+
+.card:hover {
+	border-color: var(--border-strong);
+}
+
+.side {
+	font-size: var(--fs-xs);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--text-muted);
+}
+
+.cardText {
+	font-size: var(--fs-2xl);
+	font-weight: 600;
+	line-height: 1.35;
+	margin: 0;
+	letter-spacing: -0.01em;
+}
+
+.tags {
+	display: flex;
+	gap: var(--sp-2);
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.flipHint {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--fs-xs);
+	color: var(--text-muted);
+	margin-top: var(--sp-2);
+}
+
+.footer {
+	padding-bottom: var(--sp-2);
+}
+
+.ratings {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: var(--sp-2);
+}
+
+.ratings :global(.icon),
+.ratings button {
+	flex-direction: column;
+	gap: 2px;
+}
+
+.ratingLabel {
+	font-size: var(--fs-md);
+}
+
+.ratingHint {
+	font-size: 10px;
+	opacity: 0.8;
+	font-weight: 500;
+}
+
+/* completion */
+.complete {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: var(--sp-3);
+}
+
+.confetti {
+	font-size: 56px;
+}
+
+.complete h2 {
+	margin: 0;
+	font-size: var(--fs-2xl);
+}
+
+.complete p {
+	margin: 0;
+	color: var(--text-dim);
+}
+
+.completeActions {
+	display: flex;
+	gap: var(--sp-3);
+	margin-top: var(--sp-4);
+	flex-wrap: wrap;
+	justify-content: center;
+}

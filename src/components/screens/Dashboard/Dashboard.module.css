@@ -1,0 +1,254 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-6);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.header {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-4);
+}
+
+.greeting {
+	font-size: var(--fs-2xl);
+	font-weight: 700;
+	margin: 0;
+	letter-spacing: -0.02em;
+}
+
+.sub {
+	margin: 4px 0 0;
+	color: var(--text-dim);
+	font-size: var(--fs-md);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--sp-4);
+}
+
+.cardTitle {
+	font-size: var(--fs-lg);
+	font-weight: 600;
+	margin: 0;
+}
+
+.cardHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--sp-4);
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	border: none;
+	background: transparent;
+	color: var(--accent-text);
+	font-size: var(--fs-sm);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* progress card */
+.progressCard {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-4);
+}
+
+.ringWrap {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-6);
+	flex-wrap: wrap;
+}
+
+.ringValue {
+	font-size: var(--fs-2xl);
+	font-weight: 700;
+}
+
+.ringLabel {
+	display: block;
+	font-size: var(--fs-xs);
+	color: var(--text-dim);
+}
+
+.ringMeta {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-4);
+}
+
+.ringMeta > div {
+	display: flex;
+	flex-direction: column;
+}
+
+.metaValue {
+	font-size: var(--fs-xl);
+	font-weight: 700;
+}
+
+.metaLabel {
+	font-size: var(--fs-xs);
+	color: var(--text-dim);
+}
+
+/* stats */
+.stats {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--sp-4);
+}
+
+/* decks */
+.deckList {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-2);
+}
+
+.deckRow {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+	padding: var(--sp-3);
+	border-radius: var(--r-md);
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	width: 100%;
+	text-align: left;
+	transition: background 120ms ease;
+}
+
+.deckRow:hover {
+	background: var(--bg-surface-2);
+}
+
+.deckEmoji {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--r-md);
+	font-size: 18px;
+	flex-shrink: 0;
+}
+
+.deckInfo {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.deckName {
+	font-size: var(--fs-md);
+	font-weight: 600;
+}
+
+.deckDue {
+	font-size: var(--fs-xs);
+	color: var(--text-dim);
+	font-weight: 600;
+	flex-shrink: 0;
+}
+
+/* up next */
+.upNextList {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-2);
+	margin-top: var(--sp-4);
+}
+
+.upNextRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--sp-3);
+	border-radius: var(--r-md);
+	background: var(--bg-surface-2);
+}
+
+.upTitle {
+	display: block;
+	font-size: var(--fs-md);
+	font-weight: 600;
+}
+
+.upDeck {
+	display: block;
+	font-size: var(--fs-xs);
+	color: var(--text-dim);
+}
+
+.upWhen {
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	color: var(--accent-text);
+}
+
+.mascot {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+	margin-top: var(--sp-4);
+	padding: var(--sp-4);
+	border-radius: var(--r-md);
+	background: var(--accent-soft);
+}
+
+.mascot p {
+	margin: 0;
+	font-size: var(--fs-sm);
+	color: var(--accent-text);
+}
+
+.mascotFace {
+	font-size: 28px;
+}
+
+@media (min-width: 700px) {
+	.header {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.stats {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+@media (min-width: 900px) {
+	.grid {
+		grid-template-columns: 1.1fr 1fr;
+		grid-template-areas:
+			"progress stats"
+			"decks upnext";
+	}
+	.progressCard {
+		grid-area: progress;
+	}
+	.stats {
+		grid-area: stats;
+		grid-template-columns: 1fr 1fr;
+	}
+	.decksCard {
+		grid-area: decks;
+	}
+	.upNextCard {
+		grid-area: upnext;
+	}
+}

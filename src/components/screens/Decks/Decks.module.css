@@ -1,0 +1,133 @@
+.page {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-6);
+}
+
+.head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+}
+
+.title {
+	font-size: var(--fs-2xl);
+	font-weight: 700;
+	margin: 0;
+	letter-spacing: -0.02em;
+}
+
+.sub {
+	margin: 4px 0 0;
+	color: var(--text-dim);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--sp-4);
+}
+
+.deck {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+}
+
+.deckTop {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.emoji {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: var(--r-md);
+	font-size: 22px;
+}
+
+.menu {
+	border: none;
+	background: transparent;
+	color: var(--text-muted);
+	cursor: pointer;
+	padding: 4px;
+	border-radius: var(--r-sm);
+}
+
+.menu:hover {
+	background: var(--bg-surface-2);
+	color: var(--text);
+}
+
+.deckName {
+	font-size: var(--fs-lg);
+	font-weight: 600;
+	margin: 0;
+}
+
+.deckCount {
+	font-size: var(--fs-sm);
+	color: var(--text-dim);
+	margin-top: -8px;
+}
+
+.progressRow {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+}
+
+.progressRow > div {
+	flex: 1;
+}
+
+.pct {
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	color: var(--text-dim);
+}
+
+.counts {
+	display: flex;
+	gap: var(--sp-4);
+	font-size: var(--fs-xs);
+	color: var(--text-dim);
+}
+
+.counts b {
+	color: var(--text);
+}
+
+.due b {
+	color: var(--danger);
+}
+.new b {
+	color: var(--info);
+}
+.learn b {
+	color: var(--warning);
+}
+
+@media (min-width: 700px) {
+	.head {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1000px) {
+	.grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}

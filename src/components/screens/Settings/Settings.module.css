@@ -1,0 +1,92 @@
+.page {
+	max-width: 680px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-5);
+}
+
+.head {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.title {
+	font-size: var(--fs-2xl);
+	font-weight: 700;
+	margin: 0;
+	letter-spacing: -0.02em;
+}
+
+.sub {
+	margin: 0;
+	color: var(--text-dim);
+}
+
+.group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-5);
+}
+
+.groupTitle {
+	font-size: var(--fs-md);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-muted);
+	margin: 0;
+}
+
+.sliderRow {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-3);
+}
+
+.sliderHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.value {
+	font-size: var(--fs-md);
+	font-weight: 700;
+	color: var(--accent-text);
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+}
+
+.rowIcon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: var(--r-md);
+	background: var(--bg-surface-2);
+	color: var(--text-dim);
+	flex-shrink: 0;
+}
+
+.rowText {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.rowLabel {
+	font-size: var(--fs-md);
+	font-weight: 600;
+}
+
+.rowDesc {
+	font-size: var(--fs-xs);
+	color: var(--text-dim);
+}

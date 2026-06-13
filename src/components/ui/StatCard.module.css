@@ -1,0 +1,43 @@
+.stat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-2);
+}
+
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.label {
+	font-size: var(--fs-sm);
+	color: var(--text-dim);
+}
+
+.icon {
+	color: var(--text-muted);
+	display: inline-flex;
+}
+
+.value {
+	font-size: var(--fs-2xl);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.delta {
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.up {
+	color: var(--success);
+}
+
+.down {
+	color: var(--danger);
+}

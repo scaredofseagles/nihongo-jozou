@@ -1,0 +1,71 @@
+.topbar {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+	padding: var(--sp-3) var(--sp-4);
+	border-bottom: 1px solid var(--border);
+	background: var(--bg-app);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.search {
+	position: relative;
+	flex: 1;
+	max-width: 460px;
+	display: flex;
+	align-items: center;
+}
+
+.searchIcon {
+	position: absolute;
+	left: 12px;
+	color: var(--text-muted);
+	pointer-events: none;
+}
+
+.searchInput {
+	width: 100%;
+	padding: 10px 12px 10px 38px;
+	border-radius: var(--r-md);
+	border: 1px solid var(--border);
+	background: var(--bg-input);
+	color: var(--text);
+	font-size: var(--fs-md);
+	outline: none;
+}
+
+.searchInput::placeholder {
+	color: var(--text-muted);
+}
+
+.searchInput:focus {
+	border-color: var(--accent);
+}
+
+.actions {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-3);
+	margin-left: auto;
+}
+
+.avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: var(--r-full);
+	background: linear-gradient(135deg, var(--accent), var(--hue-6));
+	color: #fff;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+	.btnLabel {
+		display: none;
+	}
+}

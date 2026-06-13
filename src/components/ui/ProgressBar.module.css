@@ -1,0 +1,12 @@
+.track {
+	width: 100%;
+	background: var(--bg-elevated);
+	border-radius: var(--r-full);
+	overflow: hidden;
+}
+
+.fill {
+	height: 100%;
+	border-radius: var(--r-full);
+	transition: width 300ms ease;
+}

@@ -1,58 +1,55 @@
 import "@mantine/core/styles.css";
 
-import { AppShell, MantineProvider } from "@mantine/core";
-import { Navbar } from "./components/NavBar/NavBar";
-import { DecksHome } from "./components/DecksHome/DecksHome";
-import { getDecks } from "./utils/handleData";
-
+import { useState } from "react";
+import { MantineProvider, createTheme } from "@mantine/core";
 import {
-	useQuery,
-	useMutation,
-	useQueryClient,
 	QueryClient,
 	QueryClientProvider,
 } from "@tanstack/react-query";
-function Todos() {
-	const { data, isPending, error } = useQuery({
-		queryKey: ["decks"],
-		queryFn: getDecks,
-	});
 
-	if (isPending) return <span>Loading...</span>;
-	if (error) return <span>Oops!</span>;
+import type { Screen } from "./data/mock";
+import { AppLayout } from "./components/layout/AppLayout";
+import { Dashboard } from "./components/screens/Dashboard/Dashboard";
+import { Study } from "./components/screens/Study/Study";
+import { CreateCard } from "./components/screens/CreateCard/CreateCard";
+import { Decks } from "./components/screens/Decks/Decks";
+import { Analytics } from "./components/screens/Analytics/Analytics";
+import { Settings } from "./components/screens/Settings/Settings";
 
-	return (
-		<ul>
-			{data.map(t => (
-				<li key={t.id}>{t.name}</li>
-			))}
-		</ul>
-	);
-}
+const theme = createTheme({
+	primaryColor: "violet",
+	fontFamily:
+		'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+});
+
+const queryClient = new QueryClient();
 
 function App() {
-	const queryClient = new QueryClient();
+	const [active, setActive] = useState<Screen>("dashboard");
+
+	const renderScreen = () => {
+		switch (active) {
+			case "dashboard":
+				return <Dashboard onNavigate={setActive} />;
+			case "study":
+				return <Study onNavigate={setActive} />;
+			case "create":
+				return <CreateCard />;
+			case "decks":
+				return <Decks onNavigate={setActive} />;
+			case "analytics":
+				return <Analytics />;
+			case "settings":
+				return <Settings />;
+		}
+	};
 
 	return (
-		<MantineProvider>
+		<MantineProvider theme={theme} defaultColorScheme="dark">
 			<QueryClientProvider client={queryClient}>
-				<AppShell
-					navbar={{
-						width: 300,
-						breakpoint: "sm",
-						collapsed: { mobile: true },
-					}}
-					padding="xl"
-				>
-					<AppShell.Navbar>
-						<Navbar />
-					</AppShell.Navbar>
-					<AppShell.Main>
-						<h2>main content</h2>
-						<Todos />
-						<DecksHome />
-					</AppShell.Main>
-				</AppShell>
+				<AppLayout active={active} onNavigate={setActive}>
+					{renderScreen()}
+				</AppLayout>
 			</QueryClientProvider>
 		</MantineProvider>
 	);

@@ -3,7 +3,7 @@ export const getDecks = async () => {
 		r.json(),
 	);
 	if (!res) throw new Error();
-	const data = res?.data.map(deck => {
+	const data = res?.data.map((deck: Record<string, unknown>) => {
 		return {
 			...deck,
 			cards: deck["Card_Table"],
