@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { IconX, IconRotateClockwise } from "@tabler/icons-react";
-import type { Screen } from "../../../data/mock";
 import { studyCards } from "../../../data/mock";
+import { useScreenStore } from "../../../store/useScreenStore";
 import { Button } from "../../ui/Button";
 import { ProgressBar } from "../../ui/ProgressBar";
 import { Tag } from "../../ui/Tag";
@@ -14,11 +14,8 @@ const ratings = [
 	{ key: "easy", label: "Easy", hint: "4d", variant: "easy" as const },
 ];
 
-interface StudyProps {
-	onNavigate: (screen: Screen) => void;
-}
-
-export function Study({ onNavigate }: StudyProps) {
+export function Study() {
+	const navigate = useScreenStore(s => s.navigate);
 	const [index, setIndex] = useState(0);
 	const [flipped, setFlipped] = useState(false);
 	const [done, setDone] = useState(false);
@@ -70,7 +67,7 @@ export function Study({ onNavigate }: StudyProps) {
 						</Button>
 						<Button
 							variant="subtle"
-							onClick={() => onNavigate("dashboard")}
+							onClick={() => navigate("dashboard")}
 						>
 							Back to dashboard
 						</Button>
@@ -85,7 +82,7 @@ export function Study({ onNavigate }: StudyProps) {
 			<div className={classes.bar}>
 				<button
 					className={classes.close}
-					onClick={() => onNavigate("dashboard")}
+					onClick={() => navigate("dashboard")}
 					aria-label="End session"
 				>
 					<IconX size={20} />

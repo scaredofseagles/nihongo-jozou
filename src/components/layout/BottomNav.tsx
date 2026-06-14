@@ -1,13 +1,11 @@
-import type { Screen } from "../../data/mock";
+import { useScreenStore } from "../../store/useScreenStore";
 import { navItems } from "./nav-items";
 import classes from "./BottomNav.module.css";
 
-interface BottomNavProps {
-	active: Screen;
-	onNavigate: (screen: Screen) => void;
-}
+export function BottomNav() {
+	const active = useScreenStore(s => s.active);
+	const navigate = useScreenStore(s => s.navigate);
 
-export function BottomNav({ active, onNavigate }: BottomNavProps) {
 	return (
 		<nav className={classes.nav}>
 			{navItems.map(item => (
@@ -15,7 +13,7 @@ export function BottomNav({ active, onNavigate }: BottomNavProps) {
 					key={item.screen}
 					className={classes.item}
 					data-active={item.screen === active || undefined}
-					onClick={() => onNavigate(item.screen)}
+					onClick={() => navigate(item.screen)}
 					aria-label={item.label}
 				>
 					<item.icon size={22} stroke={1.6} />

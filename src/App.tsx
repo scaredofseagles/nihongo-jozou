@@ -1,13 +1,12 @@
 import "@mantine/core/styles.css";
 
-import { useState } from "react";
 import { MantineProvider, createTheme } from "@mantine/core";
 import {
 	QueryClient,
 	QueryClientProvider,
 } from "@tanstack/react-query";
 
-import type { Screen } from "./data/mock";
+import { useScreenStore } from "./store/useScreenStore";
 import { AppLayout } from "./components/layout/AppLayout";
 import { Dashboard } from "./components/screens/Dashboard/Dashboard";
 import { Study } from "./components/screens/Study/Study";
@@ -25,18 +24,18 @@ const theme = createTheme({
 const queryClient = new QueryClient();
 
 function App() {
-	const [active, setActive] = useState<Screen>("dashboard");
+	const active = useScreenStore(s => s.active);
 
 	const renderScreen = () => {
 		switch (active) {
 			case "dashboard":
-				return <Dashboard onNavigate={setActive} />;
+				return <Dashboard />;
 			case "study":
-				return <Study onNavigate={setActive} />;
+				return <Study />;
 			case "create":
 				return <CreateCard />;
 			case "decks":
-				return <Decks onNavigate={setActive} />;
+				return <Decks />;
 			case "analytics":
 				return <Analytics />;
 			case "settings":
@@ -47,9 +46,7 @@ function App() {
 	return (
 		<MantineProvider theme={theme} defaultColorScheme="dark">
 			<QueryClientProvider client={queryClient}>
-				<AppLayout active={active} onNavigate={setActive}>
-					{renderScreen()}
-				</AppLayout>
+				<AppLayout>{renderScreen()}</AppLayout>
 			</QueryClientProvider>
 		</MantineProvider>
 	);

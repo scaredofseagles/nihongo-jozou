@@ -1,16 +1,14 @@
 import { IconPlus, IconDotsVertical, IconPlayerPlay } from "@tabler/icons-react";
-import type { Screen } from "../../../data/mock";
 import { decks } from "../../../data/mock";
+import { useScreenStore } from "../../../store/useScreenStore";
 import { Card } from "../../ui/Card";
 import { Button } from "../../ui/Button";
 import { ProgressBar } from "../../ui/ProgressBar";
 import classes from "./Decks.module.css";
 
-interface DecksProps {
-	onNavigate: (screen: Screen) => void;
-}
+export function Decks() {
+	const navigate = useScreenStore(s => s.navigate);
 
-export function Decks({ onNavigate }: DecksProps) {
 	return (
 		<div className={classes.page}>
 			<div className={classes.head}>
@@ -24,7 +22,7 @@ export function Decks({ onNavigate }: DecksProps) {
 				<Button
 					variant="primary"
 					leftIcon={<IconPlus size={16} />}
-					onClick={() => onNavigate("create")}
+					onClick={() => navigate("create")}
 				>
 					New deck
 				</Button>
@@ -79,7 +77,7 @@ export function Decks({ onNavigate }: DecksProps) {
 							variant="subtle"
 							fullWidth
 							leftIcon={<IconPlayerPlay size={16} />}
-							onClick={() => onNavigate("study")}
+							onClick={() => navigate("study")}
 						>
 							Study
 						</Button>

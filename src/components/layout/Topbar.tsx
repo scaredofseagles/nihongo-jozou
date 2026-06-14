@@ -1,13 +1,11 @@
 import { IconSearch, IconPlus } from "@tabler/icons-react";
-import type { Screen } from "../../data/mock";
+import { useScreenStore } from "../../store/useScreenStore";
 import { Button } from "../ui/Button";
 import classes from "./Topbar.module.css";
 
-interface TopbarProps {
-	onNavigate: (screen: Screen) => void;
-}
+export function Topbar() {
+	const navigate = useScreenStore(s => s.navigate);
 
-export function Topbar({ onNavigate }: TopbarProps) {
 	return (
 		<header className={classes.topbar}>
 			<div className={classes.search}>
@@ -23,7 +21,7 @@ export function Topbar({ onNavigate }: TopbarProps) {
 					variant="primary"
 					size="sm"
 					leftIcon={<IconPlus size={16} />}
-					onClick={() => onNavigate("create")}
+					onClick={() => navigate("create")}
 				>
 					<span className={classes.btnLabel}>New card</span>
 				</Button>

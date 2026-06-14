@@ -6,7 +6,6 @@ import {
 	IconChevronRight,
 	IconPlayerPlay,
 } from "@tabler/icons-react";
-import type { Screen } from "../../../data/mock";
 import {
 	dashboardStats,
 	decks,
@@ -14,6 +13,7 @@ import {
 	upNext,
 	userName,
 } from "../../../data/mock";
+import { useScreenStore } from "../../../store/useScreenStore";
 import { Card } from "../../ui/Card";
 import { StatCard } from "../../ui/StatCard";
 import { RingProgress } from "../../ui/RingProgress";
@@ -28,11 +28,9 @@ const statIcons = [
 	<IconTargetArrow size={18} key="t" />,
 ];
 
-interface DashboardProps {
-	onNavigate: (screen: Screen) => void;
-}
+export function Dashboard() {
+	const navigate = useScreenStore(s => s.navigate);
 
-export function Dashboard({ onNavigate }: DashboardProps) {
 	return (
 		<div className={classes.page}>
 			<div className={classes.header}>
@@ -48,7 +46,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 				<Button
 					variant="primary"
 					leftIcon={<IconPlayerPlay size={16} />}
-					onClick={() => onNavigate("study")}
+					onClick={() => navigate("study")}
 				>
 					Start studying
 				</Button>
@@ -104,7 +102,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 						<h3 className={classes.cardTitle}>Your Decks</h3>
 						<button
 							className={classes.link}
-							onClick={() => onNavigate("decks")}
+							onClick={() => navigate("decks")}
 						>
 							View all <IconChevronRight size={14} />
 						</button>
@@ -114,7 +112,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 							<button
 								key={deck.id}
 								className={classes.deckRow}
-								onClick={() => onNavigate("study")}
+								onClick={() => navigate("study")}
 							>
 								<span
 									className={classes.deckEmoji}

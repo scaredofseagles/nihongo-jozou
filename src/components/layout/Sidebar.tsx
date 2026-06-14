@@ -1,14 +1,12 @@
 import { IconLogout, IconSwitchHorizontal } from "@tabler/icons-react";
-import type { Screen } from "../../data/mock";
+import { useScreenStore } from "../../store/useScreenStore";
 import { navItems } from "./nav-items";
 import classes from "./Sidebar.module.css";
 
-interface SidebarProps {
-	active: Screen;
-	onNavigate: (screen: Screen) => void;
-}
+export function Sidebar() {
+	const active = useScreenStore(s => s.active);
+	const navigate = useScreenStore(s => s.navigate);
 
-export function Sidebar({ active, onNavigate }: SidebarProps) {
 	return (
 		<nav className={classes.sidebar}>
 			<div className={classes.brand}>
@@ -22,7 +20,7 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
 						key={item.screen}
 						className={classes.link}
 						data-active={item.screen === active || undefined}
-						onClick={() => onNavigate(item.screen)}
+						onClick={() => navigate(item.screen)}
 					>
 						<item.icon className={classes.linkIcon} stroke={1.6} size={20} />
 						<span>{item.label}</span>
